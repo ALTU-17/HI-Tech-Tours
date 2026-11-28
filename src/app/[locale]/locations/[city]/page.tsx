@@ -5,13 +5,16 @@ import { notFound } from 'next/navigation'
 import { Icon } from '@/components/Icon'
 import { Reveal } from '@/components/Reveal'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { FaqAccordion } from '@/components/ui/FaqAccordion'
 import { Breadcrumbs, SectionHeading } from '@/components/ui/SectionHeading'
 import { getLocation, locations } from '@/data/locations'
+import { getLocationContent } from '@/data/location-content'
 import { site } from '@/data/site'
 import { telHref, whatsappHref } from '@/lib/contact'
 import { absoluteUrl, buildMetadata } from '@/lib/seo'
 import {
   breadcrumbNode,
+  faqNode,
   localBusinessNode,
   organizationNode,
   serviceNode,
@@ -35,16 +38,42 @@ export async function generateMetadata({
   const city = getLocation(citySlug)
   if (!city) return {}
 
-  const name = t_({ en: city.name, hi: city.nameHi }, locale)
+  const content = getLocationContent(city.slug, city.name, city.nameHi)
+  const nearest = city.airports[0]
+  const isDistrict = city.kind !== 'feeder'
+
+  /**
+   * District pages target the query people actually type — "best haj umrah
+   * services in <district>" — while feeder cities keep an honest departure
+   * phrasing, because we do not collect pilgrims there.
+   *
+   * The brand suffix is dropped when the district name is long, so the title
+   * never gets truncated in a search result.
+   */
+  const base = isDistrict
+    ? `Best Haj & Umrah Services in ${content.seoName.en}`
+    : `Umrah Packages from ${content.seoName.en}`
   const title =
     locale === 'hi'
-      ? `${name} से उमरा व हज सेवाएँ — हज उमरा सर्विस, औरंगाबाद`
-      : `Umrah & Hajj from ${name} — Hi-Tech Haj Umrah Services, Aurangabad`
+      ? isDistrict
+        ? `${content.seoName.hi} में हज व उमरा सेवा — हज उमरा सर्विस`
+        : `${content.seoName.hi} से उमरा पैकेज — हज उमरा सर्विस`
+      : base.length <= 50
+        ? `${base} — Hi-Tech`
+        : base
 
-  const description =
-    locale === 'hi'
-      ? `${name} के जायरीनों के लिए उमरा पैकेज, वीज़ा सहायता और समूह पिकअप। ${city.airports[0].nameHi} (${city.airports[0].code}) लगभग ${city.airports[0].distanceKm} किमी दूर।`
-      : `Umrah packages, visa assistance and group pickup for pilgrims in ${name}. Nearest airport ${city.airports[0].name} (${city.airports[0].code}), about ${city.airports[0].distanceKm} km away.`
+  // Office labels ("... — branch office") read badly inside a meta
+  // description, so the pickup list is filtered to plain place names.
+  const pickupEn = content.pickupPoints.en.filter((p) => !p.includes('—')).slice(0, 3)
+  const pickupHi = content.pickupPoints.hi.filter((p) => !p.includes('—')).slice(0, 3)
+
+  const description = isDistrict
+    ? locale === 'hi'
+      ? `${content.seoName.hi} में हज व उमरा सेवाएँ: उमरा पैकेज, वीज़ा फाइलिंग, होटल, ज़ियारत और समूह पिकअप (${pickupHi.join(', ')} आदि)। निकटतम हवाई अड्डा ${nearest.nameHi} (${nearest.code}) लगभग ${nearest.distanceKm} किमी। कॉल ${city.contactPhone}।`
+      : `Haj and Umrah services in ${content.seoName.en}: Umrah packages, visa filing, hotels, ziyarat and group pickup from ${pickupEn.join(', ')}. Nearest airport ${nearest.name} (${nearest.code}), about ${nearest.distanceKm} km away. Call ${city.contactPhone}.`
+    : locale === 'hi'
+      ? `${content.seoName.hi} से उमरा रवानगी — समूह तारीख़ें, वीज़ा फाइलिंग, मक्का-मदीना होटल और हवाई अड्डा ट्रांसफर, औरंगाबाद मुख्य कार्यालय से तय। कॉल ${city.contactPhone}।`
+      : `Umrah departures from ${content.seoName.en} — group dates, visa filing, Makkah and Madinah hotels and airport transfers, arranged by the Aurangabad head office. Call ${city.contactPhone}.`
 
   return buildMetadata({
     locale,
@@ -70,6 +99,8 @@ export default async function LocationPage({
   const url = absoluteUrl(path)
   const name = t_({ en: city.name, hi: city.nameHi }, locale)
   const nearest = city.airports[0]
+  const content = getLocationContent(city.slug, city.name, city.nameHi)
+  const isDistrict = city.kind !== 'feeder'
 
   // The answer paragraph is the GEO payload: one self-contained, entity-named
   // sentence that an assistant can quote without reading further down the page.
@@ -81,6 +112,14 @@ export default async function LocationPage({
 
   const others = locations.filter((l) => l.slug !== city.slug)
 
+  const pageTitle = isDistrict
+    ? locale === 'hi'
+      ? `${content.seoName.hi} में हज व उमरा सेवा`
+      : `Haj & Umrah Services in ${content.seoName.en}`
+    : locale === 'hi'
+      ? `${content.seoName.hi} से उमरा रवानगी`
+      : `Umrah departures from ${content.seoName.en}`
+
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -88,7 +127,7 @@ export default async function LocationPage({
       localBusinessNode(),
       websiteNode({ locale }),
       webPageNode({
-        name: `${name} — ${site.name}`,
+        name: `${pageTitle} — ${site.name}`,
         description: answerText.slice(0, 300),
         url,
         locale,
@@ -104,10 +143,20 @@ export default async function LocationPage({
         { name, path },
       ]),
       serviceNode({
-        name: locale === 'hi' ? `${name} से उमरा और हज सेवाएँ` : `Umrah and Hajj services from ${name}`,
+        name: isDistrict
+          ? locale === 'hi'
+            ? `${content.seoName.hi} में हज व उमरा सेवाएँ`
+            : `Haj and Umrah services in ${content.seoName.en}`
+          : `Umrah departures from ${content.seoName.en}`,
         description: answerText.slice(0, 300),
         url,
+        // Scoping the Service to this district is what tells an engine that
+        // this page — not a generic one — is the local answer.
+        areaServed: isDistrict ? [content.seoName.en] : undefined,
       }),
+      // District-specific questions. Rendered visibly further down the page,
+      // which is a hard requirement for FAQ markup.
+      faqNode(content.localFaq, locale),
     ],
   }
 
@@ -128,17 +177,21 @@ export default async function LocationPage({
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <h1 className="font-display text-[2.1rem] leading-tight font-semibold text-ink sm:text-[2.7rem]">
-              {locale === 'hi'
-                ? `${name} से उमरा व हज सेवाएँ`
-                : `Haj & Umrah from ${name}`}
+              {pageTitle}
             </h1>
             <span className="rounded-full bg-forest-100 px-3 py-1 text-xs font-semibold text-forest-800">
               {t_(city.hub, locale)}
             </span>
           </div>
 
-          {/* Answer-shaped opening paragraph. */}
+          {/* Unique opening paragraph — the difference between this page and
+              its seven neighbours. */}
           <p className="mt-5 max-w-3xl text-[1.0625rem] leading-relaxed text-ink-soft">
+            {content.intro[locale]}
+          </p>
+
+          {/* Answer-shaped paragraph: one quotable, entity-named statement. */}
+          <p className="mt-4 max-w-3xl border-l-2 border-gold-500 pl-4 text-[0.9875rem] leading-relaxed text-ink-muted">
             {answerText}
           </p>
 
@@ -182,9 +235,7 @@ export default async function LocationPage({
                     <span className="block text-sm font-semibold text-ink">
                       {t_({ en: airport.name, hi: airport.nameHi }, locale)}
                     </span>
-                    <span className="block text-xs text-ink-muted">
-                      {airport.travelTime}
-                    </span>
+                    <span className="block text-xs text-ink-muted">{airport.travelTime}</span>
                   </span>
                   <span className="shrink-0 text-right">
                     <span className="block text-sm font-bold text-forest-800 tabular">
@@ -204,11 +255,36 @@ export default async function LocationPage({
               {d.locationsPage.distanceNote}
             </p>
 
-            {/* Pickup */}
+            {/* Pickup points */}
             <div className="mt-12">
-              <SectionHeading title={d.locationsPage.pickupTitle} />
+              <SectionHeading
+                title={d.locationsPage.pickupPointsTitle}
+                kicker={d.locationsPage.routeTitle}
+              />
+              <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                {content.pickupPoints[locale].map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-center gap-2.5 rounded-lg border border-sand/70 bg-cream px-4 py-2.5 text-sm text-ink-soft"
+                  >
+                    <Icon name="pin" className="h-3.5 w-3.5 shrink-0 text-forest-600" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs leading-relaxed text-ink-muted">
+                {d.locationsPage.pickupPointsNote}
+              </p>
+            </div>
+
+            {/* Route + landmark */}
+            <div className="mt-12">
+              <SectionHeading title={d.locationsPage.routeTitle} />
               <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft">
-                {d.locationsPage.pickupBody}
+                {content.travelNote[locale]}
+              </p>
+              <p className="mt-4 max-w-2xl text-[1rem] leading-relaxed text-ink-soft">
+                {content.landmarks[locale]}
               </p>
             </div>
           </div>
@@ -254,9 +330,23 @@ export default async function LocationPage({
           </aside>
         </div>
 
+        {/* District questions */}
+        <Reveal className="mt-16">
+          <SectionHeading
+            title={d.locationsPage.localFaqTitle}
+            kicker={d.sections.faq.eyebrow}
+          />
+          <div className="mt-6 max-w-3xl">
+            <FaqAccordion items={content.localFaq} locale={locale} />
+          </div>
+        </Reveal>
+
         {/* Neighbouring locations — the internal-link mesh across Marathwada. */}
         <Reveal className="mt-16">
-          <SectionHeading title={d.locationsPage.title} kicker={d.sections.coverage.eyebrow} />
+          <SectionHeading
+            title={d.locationsPage.otherDistrictsTitle}
+            kicker={d.sections.coverage.eyebrow}
+          />
           <ul className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {others.map((other) => (
               <li key={other.slug}>

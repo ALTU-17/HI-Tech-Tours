@@ -10,6 +10,7 @@ export function SectionHeading({
   align = 'left',
   tone = 'light',
   className,
+  as: Tag = 'h2',
 }: {
   kicker?: string
   title: string
@@ -17,6 +18,8 @@ export function SectionHeading({
   align?: 'left' | 'center'
   tone?: 'light' | 'dark'
   className?: string
+  /** A page's header uses 'h1'; section headings keep the default 'h2'. */
+  as?: 'h1' | 'h2'
 }) {
   const dark = tone === 'dark'
   return (
@@ -30,14 +33,14 @@ export function SectionHeading({
       {kicker && (
         <p className={cn('kicker mb-3', dark && 'text-gold-300')}>{kicker}</p>
       )}
-      <h2
+      <Tag
         className={cn(
           'text-[1.75rem] leading-[1.15] sm:text-[2.1rem] lg:text-[2.5rem]',
           dark ? 'text-paper' : 'text-ink',
         )}
       >
         {title}
-      </h2>
+      </Tag>
       {lede && (
         <p
           className={cn(

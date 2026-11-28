@@ -18,9 +18,10 @@ function navItems(locale: Locale, d: ReturnType<typeof getDictionary>): NavItem[
     { href: `/${locale}/umrah-packages`, label: d.nav.umrah },
     { href: `/${locale}/hajj`, label: d.nav.hajj },
     { href: `/${locale}/services`, label: d.nav.services },
-    // Marathwada (/locations) is hidden from the nav at the owner's request.
-    // The page itself is untouched — restore this line to show it again.
-    // { href: `/${locale}/locations`, label: d.nav.locations },
+    // Marathwada hub. Visible again deliberately: it is the parent page of the
+    // eight district pages, and a hub with no nav link leaves those thirty
+    // locale pages at a deeper crawl distance than they need to be.
+    { href: `/${locale}/locations`, label: d.nav.locations },
     { href: `/${locale}/guides`, label: d.nav.guides },
     // Reviews sits in the main row, not only behind the hamburger: the pilgrim
     // videos on that page are the strongest thing a visitor can look at.

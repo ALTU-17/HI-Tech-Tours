@@ -32,8 +32,8 @@ export const reviews: Review[] = [
     verified: true,
     rating: 5,
     quote: {
-      en: 'I called the Amaravati branch (Mahavir Chowk) first — Shaikh Ashfaq answered on the second ring and walked me through the Silver package without any pressure. What impressed me most was that he told me the walking distance to the hotel (about 12 minutes) before I paid anything. Many agents don\'t do that. The group pickup from Jalna was smooth, and we were at the airport early. Returned with my wife safely. Would recommend without hesitation.',
-      hi: 'मैंने सबसे पहले अमरावती शाखा (महावीर चौक) को कॉल किया — शेख़ अशफ़ाक दूसरी बार रिंग पर ही उत्तर दे गए और बिना किसी दबाव के सिल्वर पैकेज बता दिए। सबसे印象深ा वह था कि उन्होंने पैसे देने से पहले होटल तक की पैदल दूरी (लगभग १२ मिनट) बता दी। कई एजेंट ऐसा नहीं करते। जालना से समूह पिकअप सुस्सम था और हम समय से हवाई अड्डे पहुँच गए। अपनी पत्नी के साथ सुरक्षित वापस लौटे। बिना किसी संकोच की सलाह दूंगा।',
+      en: 'I called the Jalna branch (Mahavir Chowk) first — Shaikh Ashfaq answered on the second ring and walked me through the Silver package without any pressure. What impressed me most was that he told me the walking distance to the hotel (about 12 minutes) before I paid anything. Many agents don\'t do that. The group pickup from Jalna was smooth, and we were at the airport early. Returned with my wife safely. Would recommend without hesitation.',
+      hi: 'मैंने सबसे पहले जालना शाखा (महावीर चौक) को कॉल किया — शेख़ अशफ़ाक दूसरी रिंग पर ही उत्तर दे गए और बिना किसी दबाव के सिल्वर पैकेज बता दिए। सबसे प्रभावशाली बात यह थी कि उन्होंने पैसे देने से पहले होटल तक की पैदल दूरी (लगभग १२ मिनट) बता दी। कई एजेंट ऐसा नहीं करते। जालना से समूह पिकअप सुगम था और हम समय से हवाई अड्डे पहुँच गए। अपनी पत्नी के साथ सुरक्षित वापस लौटे। बिना किसी संकोच के सलाह दूंगा।',
     },
   },
   {
@@ -45,7 +45,7 @@ export const reviews: Review[] = [
     rating: 5,
     quote: {
       en: 'Traveled with my mother (74 years old) for Umrah. The office made sure she got a room on the lower floor near the elevator — small thing but meant a lot. Unlimited laundry was a real help; we did not carry extra clothes. Ziyarat trips were well-organized and the Indian food was better than expected. The local number worked even from Makkah when something needed attention. Five stars for care.',
-      hi: 'अपनी माताजी (७४ वर्ष) के साथ उमराह यात्रा की। कार्यालय ने सुनिश्चित किया कि उनको लिफ्ट के पास निचली मंज़िल का कमरा मिले — छोटी बात परंतु बहुत महत्त्व रखी। असीमित लॉन्ड्री वास्तव में सहायक रही; हमने अतिरिक्त कपड़े नहीं लिए। ज़ियारत यात्राएँ सुव्यवस्थित थीं और भारतीय भोजन अपेक्षाकृत बेहतर था। मक्का में कुछ सुलझाने की आवश्यकता पड़ीं तो स्थानीय नंबर भी काम करता था। कहीं हても five stars।',
+      hi: 'अपनी माताजी (७४ वर्ष) के साथ उमराह यात्रा की। कार्यालय ने सुनिश्चित किया कि उनको लिफ्ट के पास निचली मंज़िल का कमरा मिले — छोटी बात परंतु बहुत मायने रखी। असीमित लॉन्ड्री वास्तव में सहायक रही; हमने अतिरिक्त कपड़े नहीं लिए। ज़ियारत यात्राएँ सुव्यवस्थित थीं और भारतीय भोजन अपेक्षाकृत बेहतर था। मक्का में कुछ सुलझाने की ज़रूरत पड़ी तो स्थानीय नंबर भी काम करता था। देखभाल के लिए पूरे पाँच सितारे।',
     },
   },
   {

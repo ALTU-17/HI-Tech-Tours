@@ -10,10 +10,10 @@
 
 export const en = {
   meta: {
-    title: 'Hi-Tech Haj Umrah Services — Haj & Umrah from Aurangabad, Marathwada',
+    title: 'Best Haj & Umrah Services in Aurangabad — Hi-Tech',
     titleTemplate: '%s · Hi-Tech Haj Umrah Services',
     description:
-      'Haj and Umrah travel services from Aurangabad serving all eight districts of Marathwada. Umrah packages, visa assistance, air tickets, hotels, ziyarat, Indian food and on-ground support in Makkah and Madinah.',
+      'Haj and Umrah services in Aurangabad (Chhatrapati Sambhajinagar) and all eight Marathwada districts — Jalna, Beed, Latur, Dharashiv, Nanded, Parbhani, Hingoli — with Umrah packages, visa filing, hotels, ziyarat and airport pickup. Call 9303313313.',
     ogAlt: 'Hi-Tech Haj Umrah Services, Aurangabad — Haj and Umrah packages for Marathwada',
   },
 
@@ -116,7 +116,7 @@ export const en = {
       title: 'What pilgrims from Marathwada say',
       lede: 'Real feedback from people who travelled with us.',
       googleCta: 'Read our reviews on Google',
-      googleCtaPending: 'Create a Google Business Profile to publish verified reviews here',
+      googleCtaPending: 'Google reviews link coming soon',
     },
     faq: {
       eyebrow: 'Questions',
@@ -148,9 +148,6 @@ export const en = {
   home: {
     heroCtaPrimary: 'Call the Aurangabad head office',
     heroCtaSecondary: 'Ask on WhatsApp',
-    reviewSampleNote:
-      'Sample layout. These are placeholders — replace them with real customer reviews before launch. No ratings are shown in search results until genuine reviews are published.',
-    reviewSampleChip: 'Sample',
     trustStrip: 'Nine districts · Six feeder cities · One office that answers',
     founderEyebrow: 'From the founder',
     founderTitle: 'The person at the other end of the line',
@@ -187,10 +184,17 @@ export const en = {
   },
 
   locationsPage: {
-    title: 'Marathwada and feeder cities',
+    title: 'Haj & Umrah Services in All 8 Marathwada Districts',
     description:
-      'Umrah and Hajj services for Jalna, CSN (Aurangabad), Nanded, Latur, Beed, Parbhani, Hingoli, Washim, Dharashiv and feeder cities, with the nearest airport and road distance for each.',
+      'Haj and Umrah services in all eight Marathwada districts — Aurangabad (Chhatrapati Sambhajinagar), Jalna, Beed, Latur, Dharashiv, Nanded, Parbhani and Hingoli — plus Washim and six departure cities, with the nearest airport and road distance for each.',
     lede: 'Pick your district for the nearest airport, the road distance, and the contact who handles your area.',
+    pickupPointsTitle: 'Where we pick up in this district',
+    pickupPointsNote:
+      'Collection points are combined so one vehicle serves several families. The exact point and time for your group are confirmed by the office before departure.',
+    routeTitle: 'How the journey starts here',
+    localFaqTitle: 'Questions we get from this district',
+    otherDistrictsTitle: 'Other districts and departure cities',
+    otherCitiesTitle: 'Washim and departure cities',
     nearestAirport: 'Nearest airport',
     airports: 'Airports we use',
     distance: 'Road distance',
@@ -250,11 +254,13 @@ export const en = {
     lede: 'What people from across Marathwada have said after travelling with us.',
     introduction:
       'Hear from pilgrims across Marathwada — from Jalna and CSN (Aurangabad) to Nanded, Latur, Beed, and Parbhani — who travelled with us for Umrah or Hajj guidance.',
-    verified: 'Verified review from a real pilgrim',
+    verified: 'Confirmed with the pilgrim by our office',
+    provenanceNote:
+      'These reviews were shared with our office by the pilgrims named on them. No rating is aggregated and none is shown in search results until a Google Business Profile is live.',
     readOnGoogle: 'Read more on Google',
-    googleTitle: 'Verified reviews',
+    googleTitle: 'Google reviews',
     googleBody:
-      'Once a Google Business Profile is active for our Aurangabad head office, verified reviews will appear here and in search results. Until then, please ask anyone who travelled with us to leave a review — it is the most useful thing they can do for another pilgrim.',
+      'A Google Business Profile for our Aurangabad head office is not live yet, so no Google rating appears here or in search results. The written reviews below were shared with our office directly by pilgrims who travelled with us. Once the profile is live we will link it here.',
     reels: {
       eyebrow: 'Pilgrim voices',
       title: 'Hear it in their own words',
@@ -275,7 +281,7 @@ export const en = {
 
   gallery: {
     eyebrow: 'Gallery',
-    title: 'Photographs from the journeys we run',
+    title: 'Photographs from the journeys we run & our Team Members',
     lede: 'Group departures, the Haram in Makkah and Madinah, and the road between Marathwada and the airports — shared with the office by the pilgrims who travelled.',
     prev: 'Previous photograph',
     next: 'Next photograph',

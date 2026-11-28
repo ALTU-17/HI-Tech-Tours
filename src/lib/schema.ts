@@ -1,3 +1,4 @@
+import { areaServedNames } from '@/data/location-content'
 import { SITE_URL, site, postalAddress } from '@/data/site'
 import { getDictionary, type Locale } from '@/i18n'
 import { absoluteUrl, ogImagePath } from './seo'
@@ -35,10 +36,12 @@ export function organizationNode() {
     telephone: `+91-${site.phone}`,
     email: site.email,
     address: postalAddress('en'),
+    // Every district we publish a page for, plus the region itself. Listing the
+    // full set — not just the two cities — is what lets an engine match this
+    // business to "...in Latur", "...in Parbhani" and so on.
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Marathwada' },
-      { '@type': 'City', name: 'Jalna' },
-      { '@type': 'City', name: 'CSN (Aurangabad)' },
+      ...areaServedNames.map((name) => ({ '@type': 'City' as const, name })),
     ],
     knowsLanguage: ['en', 'hi', 'ur', 'ar'],
     parentOrganization: { '@id': ORG_ID },
@@ -77,7 +80,10 @@ export function localBusinessNode() {
       },
     ],
     parentOrganization: { '@id': ORG_ID },
-    areaServed: { '@type': 'AdministrativeArea', name: 'Marathwada' },
+    areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Marathwada' },
+      ...areaServedNames.map((name) => ({ '@type': 'City' as const, name })),
+    ],
     sameAs: Object.values(site.social).filter(Boolean),
   }
 }
@@ -122,7 +128,12 @@ export function serviceNode(args: {
   description: string
   url: string
   providerName?: string
+  /** Omit for the region-wide default; pass a district name on its own page. */
+  areaServed?: string[]
 }) {
+  const areas = args.areaServed?.length
+    ? args.areaServed.map((name) => ({ '@type': 'City' as const, name }))
+    : [{ '@type': 'AdministrativeArea' as const, name: 'Marathwada' }]
   return {
     '@type': 'Service',
     name: args.name,
@@ -130,7 +141,7 @@ export function serviceNode(args: {
     url: args.url,
     serviceType: args.name,
     provider: { '@id': ORG_ID },
-    areaServed: { '@type': 'AdministrativeArea', name: 'Marathwada' },
+    areaServed: Array.isArray(areas) ? areas : [areas],
   }
 }
 

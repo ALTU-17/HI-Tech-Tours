@@ -6,7 +6,7 @@ import { Icon } from '@/components/Icon'
 import { Reveal } from '@/components/Reveal'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumbs, SectionHeading } from '@/components/ui/SectionHeading'
-import { feederCities, locations, marathwada, marathwadaRegion } from '@/data/locations'
+import { feederCities, locations, marathwada, marathwadaRegion, servedCities } from '@/data/locations'
 import { site } from '@/data/site'
 import { enquiryMessage, telHref, whatsappHref } from '@/lib/contact'
 import { absoluteUrl, buildMetadata } from '@/lib/seo'
@@ -92,6 +92,7 @@ export default async function LocationsIndexPage({
             ]}
           />
           <SectionHeading
+            as="h1"
             kicker={d.sections.coverage.eyebrow}
             title={d.locationsPage.title}
             lede={d.locationsPage.lede}
@@ -155,9 +156,12 @@ export default async function LocationsIndexPage({
 
         {/* Feeder cities */}
         <Reveal className="mt-20">
-          <SectionHeading kicker={d.sections.packages.eyebrow} title={d.sections.branches.title} />
+          <SectionHeading
+            kicker={d.sections.packages.eyebrow}
+            title={d.locationsPage.otherCitiesTitle}
+          />
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {feederCities.map((city) => (
+            {[...servedCities, ...feederCities].map((city) => (
               <li key={city.slug}>
                 <Link
                   href={`/${path}/${city.slug}`}

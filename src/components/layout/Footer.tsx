@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Icon } from '@/components/Icon'
 import { Logo } from '@/components/Logo'
 import { site } from '@/data/site'
-import { marathwada } from '@/data/locations'
+import { locations } from '@/data/locations'
 import { getDictionary, t_, type Locale } from '@/i18n'
 import { telHref, whatsappHref, enquiryMessage } from '@/lib/contact'
 
@@ -14,9 +14,7 @@ export function Footer({ locale }: { locale: Locale }) {
     { href: `/${locale}/umrah-packages`, label: d.nav.umrah },
     { href: `/${locale}/hajj`, label: d.nav.hajj },
     { href: `/${locale}/services`, label: d.nav.services },
-    // Marathwada (/locations) is hidden here too, to match the header nav.
-    // The page and the district links below are untouched — restore to re-add.
-    // { href: `/${locale}/locations`, label: d.nav.locations },
+    { href: `/${locale}/locations`, label: d.nav.locations },
     { href: `/${locale}/guides`, label: d.nav.guides },
     { href: `/${locale}/about`, label: d.nav.about },
     { href: `/${locale}/reviews`, label: d.nav.reviews },
@@ -107,7 +105,7 @@ export function Footer({ locale }: { locale: Locale }) {
               {d.footer.coverageLinks}
             </h2>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm lg:grid-cols-1">
-              {marathwada.map((loc) => (
+              {locations.map((loc) => (
                 <li key={loc.slug}>
                   <Link
                     href={`/${locale}/locations/${loc.slug}`}

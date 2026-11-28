@@ -189,11 +189,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
             <div className="flex flex-col gap-3 text-sm leading-relaxed text-ink-soft sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
                 <Icon name="shield" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-forest-600" />
-                <span>
-                  {locale === 'hi'
-                    ? 'ये समीक्षाएँ मराठवाड़ा के जायरीनों की वास्तविक EXPERIENCE हैं — हमारे साथ यात्रा कर चुके लोगों की असल評論ं।'
-                    : 'These reviews are the real experiences of Marathwada pilgrims who travelled with us — genuine feedback from people who have been there.'}
-                </span>
+                <span>{d.reviewsPage.provenanceNote}</span>
               </div>
               {googleUrl && (
                 <a

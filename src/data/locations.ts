@@ -1,7 +1,8 @@
 /**
  * Location pages — the core local-SEO asset.
  *
- * Nine Marathwada districts plus six feeder cities, each statically generated
+ * The eight Marathwada districts, plus Washim and six feeder cities, each
+ * statically generated
  * at /[locale]/locations/[slug]. Distances are approximate road distances and
  * are labelled as such on the page; the office confirms the exact itinerary
  * when a group is formed.
@@ -20,7 +21,7 @@ export type Location = {
   name: string
   nameHi: string
   state: string
-  kind: 'marathwada' | 'feeder'
+  kind: 'marathwada' | 'served' | 'feeder'
   /** Shown in the coverage grid. */
   hub: { en: string; hi: string }
   airports: Airport[]
@@ -76,8 +77,8 @@ const marathwadaDistricts: Location[] = [
         travelTime: '6h',
       },
     ],
-    contactName: 'Mohan Pathan',
-    contactNameHi: 'मोहन पठाण',
+    contactName: 'Mobin Pathan',
+    contactNameHi: 'मोबीन पठाण',
     contactPhone: '9175107214',
     answer: {
       en: (v) =>
@@ -282,7 +283,10 @@ const marathwadaDistricts: Location[] = [
     name: 'Washim',
     nameHi: 'वाशिम',
     state: 'Maharashtra',
-    kind: 'marathwada',
+    // Washim is a served district but belongs to Amravati division, not
+    // Marathwada. Keeping it out of the Marathwada eight keeps the
+    // "eight districts" claim on the site literally true.
+    kind: 'served',
     hub: { en: 'Served by Aurangabad head office', hi: 'औरंगाबाद मुख्य कार्यालय से सेवा' },
     airports: [
       {
@@ -492,6 +496,7 @@ const feederCityList: Location[] = [
 
 export const locations: Location[] = [...marathwadaDistricts, ...feederCityList]
 export const marathwada = locations.filter((l) => l.kind === 'marathwada')
+export const servedCities = locations.filter((l) => l.kind === 'served')
 export const feederCities = locations.filter((l) => l.kind === 'feeder')
 
 export const marathwadaRegion = {

@@ -115,9 +115,9 @@ rather than plausible-looking guesses. Search the codebase for `TODO(owner)`:
       (see `site.street`, `site.geo`, `site.offices[0].mapUrl`)
 - [x] **Dedicated business phone and WhatsApp number** — confirmed as
       +91 9303313313, used for both calls and WhatsApp
-- [ ] **Real customer reviews** — see below
+- [ ] **Confirm every published review is genuine** — 14 are live; see below
 - [ ] **Google Business Profile URL** — paste into `googleUrl` in
-      `src/data/reviews.ts`
+      `src/data/reviews.ts`; until then no Google rating is shown anywhere
 - [ ] **Years in operation / pilgrims served** — only shown once you supply them
 - [ ] **IATA / Ministry of Tourism registration numbers**, if held
 - [ ] **Expand two abbreviated branch landmarks** — the banner prints
@@ -126,23 +126,31 @@ rather than plausible-looking guesses. Search the codebase for `TODO(owner)`:
 - [ ] **Set the real domain** — replace `SITE_URL` in `src/data/site.ts`
 - [ ] **Create the Facebook / Instagram profiles** referenced in `site.social`
 
-### About reviews — please read
+### About reviews
 
-**No review on this site is real yet, and no `aggregateRating` is emitted.**
-Publishing fabricated reviews or an invented star rating is structured-data spam;
-Google can penalise the whole site for it, and it is simply dishonest to pilgrims.
+Fourteen written reviews are published, on the home page and on `/reviews`, each
+with the pilgrim's name and place. They are the source of the `Review` nodes
+built by `reviewNode()` in `src/lib/schema.ts`.
 
-The review wall renders with a visible "Sample" chip and a disclosure note, and
-is excluded from all JSON-LD. To go live properly:
+**No `aggregateRating` is ever emitted**, and no star rating is shown in search
+results, because no third-party review platform is connected yet. That is
+deliberate: an invented star rating is structured-data spam, and Google can
+penalise a whole site for one.
 
-1. Create the Google Business Profile for the Jalna office.
-2. Ask pilgrims who travelled with you to leave genuine reviews.
-3. Paste them into `src/data/reviews.ts` with `verified: true` and a real name.
+The machine-readable layer says the same thing, from a single place —
+`organization.compliance.reviews` in `src/data/feed.ts`, which feeds both
+`/llms.txt` and `/data/packages.json`. If the way reviews are sourced ever
+changes, change that sentence with it, or the site will contradict itself in
+front of an assistant that reads both.
 
-`reviewNode()` in `src/lib/schema.ts` returns `null` until that happens, and the
-Google CTA switches from "coming soon" to a live link automatically. The static
-`ogDefault.png` reference has already been removed, so no page points at a
-missing image.
+The badge on each review reads "Confirmed with the pilgrim by our office" rather
+than "verified", because third-party verification is exactly what does not exist
+yet. To add it:
+
+1. Create the Google Business Profile for the Aurangabad head office.
+2. Paste its URL into `googleUrl` in `src/data/reviews.ts` — the CTAs switch
+   from "coming soon" to a live link on their own.
+3. Ask pilgrims who travelled with you to leave reviews there.
 
 ### About pricing
 

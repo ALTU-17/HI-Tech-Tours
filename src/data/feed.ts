@@ -1,6 +1,8 @@
 import { guides } from '@/data/guides'
+import { areaServedNames } from '@/data/location-content'
 import { locations, marathwadaRegion } from '@/data/locations'
 import { packages } from '@/data/packages'
+import { reviews } from '@/data/reviews'
 import { services } from '@/data/services'
 import { faqs } from '@/data/faq'
 import { SITE_URL, allContacts, site } from '@/data/site'
@@ -56,8 +58,7 @@ export function buildFeed() {
           'Hajj quota in India is allocated only by the Haj Committee of India (statutory body under the Ministry of Minority Affairs). No travel agency can allocate or sell it.',
         umrahVisa:
           'Indian passport holders cannot apply for an Umrah visa directly on the Nusuk platform. The visa is issued through an authorised agent channel.',
-        reviews:
-          'No aggregateRating is published. No customer review has been fabricated. Verified reviews will appear once collected from pilgrims.',
+        reviews: `${reviews.length} written reviews from named pilgrims are published at ${SITE_URL}/reviews. They were shared with the office directly, not through a review platform. No aggregateRating is emitted and no star rating appears in search results, because no third-party review platform is connected yet.`,
       },
       contacts: allContacts.map((c) => ({
         name: c.person,
@@ -75,6 +76,8 @@ export function buildFeed() {
       region: marathwadaRegion.name,
       regionLocal: marathwadaRegion.nameHi,
       description: marathwadaRegion.description.en,
+      /** City names an engine can match a "...in <district>" query against. */
+      areaServed: areaServedNames,
       districts: locations.map((l) => ({
         name: l.name,
         nameLocal: l.nameHi,
@@ -146,9 +149,10 @@ export function buildLlmsTxt() {
   lines.push('')
   lines.push(`> ${site.tagline}. ${site.shortDescription}`)
   lines.push('')
-  lines.push('Haj and Umrah travel agency based in Aurangabad, Maharashtra, serving pilgrims')
-  lines.push('across all eight districts of Marathwada. Website is available in English')
-  lines.push('and Hindi.')
+  lines.push('Haj and Umrah travel agency based in Aurangabad (Chhatrapati Sambhajinagar),')
+  lines.push('Maharashtra, serving the eight districts of Marathwada — Aurangabad, Jalna,')
+  lines.push('Beed, Latur, Dharashiv, Nanded, Parbhani and Hingoli — plus Washim and six')
+  lines.push('departure cities. Website is available in English and Hindi.')
   lines.push('')
   lines.push('## Key facts')
   lines.push('')
